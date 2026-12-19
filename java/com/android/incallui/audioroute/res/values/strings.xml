@@ -4,4 +4,5 @@
   <string name="audioroute_speaker">Speaker</string>
   <string name="audioroute_phone">Phone</string>
   <string name="audioroute_headset">Wired headset</string>
+  <string name="audioroute_analog_dock">Dock</string>
 </resources>

@@ -52,6 +52,8 @@ import java.util.Collection;
 public class AudioRouteSelectorDialogFragment extends BottomSheetDialogFragment {
 
   public static final String TAG = "AudioRouteSelectorDialogFragment";
+  // Internal CallAudioState route shared with the product's Telecom implementation.
+  public static final int ROUTE_ANALOG_DOCK = 0x00000020;
   private static final String ARG_AUDIO_STATE = "audio_state";
 
   /** Called when an audio route is picked */
@@ -112,6 +114,10 @@ public class AudioRouteSelectorDialogFragment extends BottomSheetDialogFragment 
     initItem(
         view.findViewById(R.id.audioroute_speaker),
         CallAudioState.ROUTE_SPEAKER,
+        audioState);
+    initItem(
+        view.findViewById(R.id.audioroute_analog_dock),
+        ROUTE_ANALOG_DOCK,
         audioState);
     initItem(
         view.findViewById(R.id.audioroute_headset),
