@@ -18,6 +18,7 @@
 package com.android.incallui.speakerbuttonlogic;
 
 import android.telecom.CallAudioState;
+import com.android.incallui.audioroute.AudioRouteSelectorDialogFragment;
 
 import androidx.annotation.DrawableRes;
 import androidx.annotation.IntDef;
@@ -52,8 +53,9 @@ public class SpeakerButtonInfo {
   public String deviceName;
 
   public SpeakerButtonInfo(CallAudioState audioState) {
-    if ((audioState.getSupportedRouteMask() & CallAudioState.ROUTE_BLUETOOTH)
-        == CallAudioState.ROUTE_BLUETOOTH) {
+    if ((audioState.getSupportedRouteMask()
+            & (CallAudioState.ROUTE_BLUETOOTH | AudioRouteSelectorDialogFragment.ROUTE_ANALOG_DOCK))
+        != 0) {
       nonBluetoothMode = false;
       isChecked = true;
 
@@ -63,6 +65,10 @@ public class SpeakerButtonInfo {
         contentDescription = R.string.incall_content_description_bluetooth;
         label = R.string.audioroute_bluetooth;
         deviceName = BluetoothUtil.getAliasName(audioState.getActiveBluetoothDevice());
+      } else if (audioState.getRoute() == AudioRouteSelectorDialogFragment.ROUTE_ANALOG_DOCK) {
+        icon = R.drawable.quantum_ic_headset_vd_theme_24;
+        contentDescription = R.string.audioroute_analog_dock;
+        label = R.string.audioroute_analog_dock;
       } else if ((audioState.getRoute() & CallAudioState.ROUTE_SPEAKER)
           == CallAudioState.ROUTE_SPEAKER) {
         icon = R.drawable.quantum_ic_volume_up_vd_theme_24;
