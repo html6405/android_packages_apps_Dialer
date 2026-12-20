@@ -47,4 +47,13 @@
       android:textAlignment="viewStart"
       app:drawableStartCompat="@drawable/quantum_ic_headset_vd_theme_24" />
 
+  <TextView
+      android:id="@+id/audioroute_analog_dock"
+      style="@style/AudioRouteItem"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:text="@string/audioroute_analog_dock"
+      android:textAlignment="viewStart"
+      app:drawableStartCompat="@drawable/quantum_ic_headset_vd_theme_24" />
+
 </LinearLayout>

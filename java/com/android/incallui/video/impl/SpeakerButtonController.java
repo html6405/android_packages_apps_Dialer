@@ -18,6 +18,7 @@
 package com.android.incallui.video.impl;
 
 import android.telecom.CallAudioState;
+import com.android.incallui.audioroute.AudioRouteSelectorDialogFragment;
 import android.view.View;
 import android.view.View.OnClickListener;
 
@@ -77,8 +78,9 @@ public class SpeakerButtonController implements OnCheckedChangeListener, OnClick
     LogUtil.i("SpeakerButtonController.setSupportedAudio", "audioState: " + audioState);
 
     @StringRes int contentDescriptionResId;
-    if ((audioState.getSupportedRouteMask() & CallAudioState.ROUTE_BLUETOOTH)
-        == CallAudioState.ROUTE_BLUETOOTH) {
+    if ((audioState.getSupportedRouteMask()
+            & (CallAudioState.ROUTE_BLUETOOTH | AudioRouteSelectorDialogFragment.ROUTE_ANALOG_DOCK))
+        != 0) {
       checkable = false;
       isChecked = false;
 
@@ -86,6 +88,9 @@ public class SpeakerButtonController implements OnCheckedChangeListener, OnClick
           == CallAudioState.ROUTE_BLUETOOTH) {
         icon = R.drawable.quantum_ic_bluetooth_audio_vd_theme_24;
         contentDescriptionResId = R.string.incall_content_description_bluetooth;
+      } else if (audioState.getRoute() == AudioRouteSelectorDialogFragment.ROUTE_ANALOG_DOCK) {
+        icon = R.drawable.quantum_ic_headset_vd_theme_24;
+        contentDescriptionResId = R.string.audioroute_analog_dock;
       } else if ((audioState.getRoute() & CallAudioState.ROUTE_SPEAKER)
           == CallAudioState.ROUTE_SPEAKER) {
         icon = R.drawable.quantum_ic_volume_up_vd_theme_24;
