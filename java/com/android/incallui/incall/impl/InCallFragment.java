@@ -117,11 +117,9 @@ public class InCallFragment extends Fragment
           registerForActivityResult(
                   new ActivityResultContracts.RequestMultiplePermissions(),
                   grantResults -> {
-                    boolean allGranted = grantResults.values().stream().allMatch(x -> x);
+                    userDeniedBluetooth =
+                        !Boolean.TRUE.equals(grantResults.get(Manifest.permission.BLUETOOTH_CONNECT));
                     inCallButtonUiDelegate.showAudioRouteSelector();
-                    if (!allGranted) {
-                      userDeniedBluetooth = true;
-                    }
                   });
 
   // Add animation to educate users. If a call has enriched calling attachments then we'll
@@ -522,9 +520,12 @@ public class InCallFragment extends Fragment
 
   @Override
   public void showAudioRouteSelector() {
+    CallAudioState audioState = inCallButtonUiDelegate.getCurrentAudioState();
     String[] permissions = new String[]{Manifest.permission.BLUETOOTH_CONNECT};
-    if (hasAllPermissions(permissions) || userDeniedBluetooth) {
-      AudioRouteSelectorDialogFragment.newInstance(inCallButtonUiDelegate.getCurrentAudioState())
+    boolean hasBluetoothRoute =
+        (audioState.getSupportedRouteMask() & CallAudioState.ROUTE_BLUETOOTH) != 0;
+    if (!hasBluetoothRoute || hasAllPermissions(permissions) || userDeniedBluetooth) {
+      AudioRouteSelectorDialogFragment.newInstance(audioState)
               .show(getChildFragmentManager(), null);
     } else {
       bluetoothPermissionLauncher.launch(permissions);
