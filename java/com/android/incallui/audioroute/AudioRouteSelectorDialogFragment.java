@@ -44,6 +44,7 @@ import com.android.dialer.common.LogUtil;
 import com.android.dialer.theme.base.ThemeComponent;
 import com.android.incallui.call.TelecomAdapter;
 import com.android.incallui.util.BluetoothUtil;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import java.util.Collection;
@@ -130,6 +131,18 @@ public class AudioRouteSelectorDialogFragment extends BottomSheetDialogFragment 
 
     // TODO(a bug): set peak height correctly to fully expand it in landscape mode.
     return view;
+  }
+
+  @Override
+  public void onStart() {
+    super.onStart();
+    View dock = requireView().findViewById(R.id.audioroute_analog_dock);
+    if (dock.getVisibility() == View.VISIBLE) {
+      View sheet = requireDialog().findViewById(com.google.android.material.R.id.design_bottom_sheet);
+      if (sheet != null) {
+        BottomSheetBehavior.from(sheet).setState(BottomSheetBehavior.STATE_EXPANDED);
+      }
+    }
   }
 
   @Override
